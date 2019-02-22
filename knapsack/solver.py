@@ -28,4 +28,12 @@ def solve(items, capacity):
                 if with_item > best:
                     best = with_item
             table[index][cap] = best
-    return PackResult(table[count][capacity], [])
+    chosen = []
+    cap = capacity
+    for index in range(count, 0, -1):
+        if table[index][cap] != table[index - 1][cap]:
+            item = items[index - 1]
+            chosen.append(item)
+            cap -= item.weight
+    chosen.reverse()
+    return PackResult(table[count][capacity], chosen)
