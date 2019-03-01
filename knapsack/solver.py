@@ -11,9 +11,22 @@ class PackResult(object):
         self.chosen = chosen
 
 
+def _check_item(item):
+    if type(item.weight) is not int:
+        raise ValueError("weight must be an integer")
+    if type(item.value) is not int:
+        raise ValueError("value must be an integer")
+    if item.weight <= 0:
+        raise ValueError("weight must be positive")
+    if item.value < 0:
+        raise ValueError("value must be zero or more")
+
+
 def solve(items, capacity):
     if type(capacity) is not int or capacity <= 0:
         raise ValueError("capacity must be positive")
+    for item in items:
+        _check_item(item)
     count = len(items)
     table = []
     for _ in range(count + 1):
