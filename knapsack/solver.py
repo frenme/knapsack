@@ -23,8 +23,10 @@ def _check_item(item):
 
 
 def solve(items, capacity):
-    if type(capacity) is not int or capacity <= 0:
-        raise ValueError("capacity must be positive")
+    if type(capacity) is not int:
+        raise ValueError("capacity must be an integer")
+    if capacity < 0:
+        raise ValueError("capacity must be zero or more")
     for item in items:
         _check_item(item)
     count = len(items)
