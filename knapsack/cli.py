@@ -25,7 +25,7 @@ def main(argv):
         print("no items")
     else:
         for item in result.chosen:
-            print(item.name)
+            print("%s %s %s" % (item.name, item.weight, item.value))
     print("time O(n*W) memory O(n*W)")
     return 0
 
