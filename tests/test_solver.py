@@ -1,5 +1,8 @@
+import os
+import tempfile
 import unittest
 
+from knapsack.reader import read_items
 from knapsack.solver import Item, solve
 
 
@@ -31,6 +34,37 @@ class SolverTest(unittest.TestCase):
         result = solve([], 4)
         self.assertEqual(0, result.total_value)
         self.assertEqual([], result.chosen)
+
+    def test_zero_capacity(self):
+        result = solve([Item("a", 1, 5)], 0)
+        self.assertEqual(0, result.total_value)
+        self.assertEqual([], result.chosen)
+
+    def test_bad_line(self):
+        handle = tempfile.NamedTemporaryFile(mode="w", delete=False)
+        try:
+            handle.write("\n")
+            handle.write("only-name\n")
+            handle.write("# note\n")
+            handle.close()
+            with self.assertRaises(ValueError):
+                read_items(handle.name)
+        finally:
+            os.remove(handle.name)
+
+    def test_reads_sample_shape(self):
+        handle = tempfile.NamedTemporaryFile(mode="w", delete=False)
+        try:
+            handle.write("# name weight value\n")
+            handle.write("\n")
+            handle.write("book 2 3\n")
+            handle.write("lamp 3 4\n")
+            handle.close()
+            items = read_items(handle.name)
+            result = solve(items, 5)
+            self.assertEqual(7, result.total_value)
+        finally:
+            os.remove(handle.name)
 
 
 if __name__ == "__main__":
