@@ -4,6 +4,9 @@ class Item(object):
         self.weight = weight
         self.value = value
 
+    def __repr__(self):
+        return "Item(%r, %r, %r)" % (self.name, self.weight, self.value)
+
 
 class PackResult(object):
     def __init__(self, total_value, chosen):
