@@ -7,6 +7,14 @@ class Item(object):
     def __repr__(self):
         return "Item(%r, %r, %r)" % (self.name, self.weight, self.value)
 
+    def __eq__(self, other):
+        if not isinstance(other, Item):
+            return NotImplemented
+        return (self.name, self.weight, self.value) == (other.name, other.weight, other.value)
+
+    def __hash__(self):
+        return hash((self.name, self.weight, self.value))
+
 
 class PackResult(object):
     def __init__(self, total_value, chosen):
