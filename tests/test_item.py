@@ -1,0 +1,16 @@
+import unittest
+
+from knapsack.solver import Item
+
+
+class ItemTest(unittest.TestCase):
+    def test_equal_items(self):
+        self.assertEqual(Item("a", 2, 3), Item("a", 2, 3))
+        self.assertNotEqual(Item("a", 2, 3), Item("a", 2, 4))
+
+    def test_hash_matches_equality(self):
+        self.assertEqual(hash(Item("a", 2, 3)), hash(Item("a", 2, 3)))
+        self.assertEqual(1, len(set([Item("a", 2, 3), Item("a", 2, 3)])))
+
+    def test_not_equal_to_other_type(self):
+        self.assertNotEqual(Item("a", 2, 3), "a")
