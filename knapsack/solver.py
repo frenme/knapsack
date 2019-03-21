@@ -15,6 +15,10 @@ class Item(object):
     def __hash__(self):
         return hash((self.name, self.weight, self.value))
 
+    @property
+    def ratio(self):
+        return float(self.value) / self.weight
+
 
 class PackResult(object):
     def __init__(self, total_value, chosen):
