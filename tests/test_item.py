@@ -14,3 +14,7 @@ class ItemTest(unittest.TestCase):
 
     def test_not_equal_to_other_type(self):
         self.assertNotEqual(Item("a", 2, 3), "a")
+
+    def test_ratio(self):
+        self.assertEqual(1.5, Item("a", 2, 3).ratio)
+        self.assertEqual(0.0, Item("b", 4, 0).ratio)
