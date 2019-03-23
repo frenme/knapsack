@@ -25,6 +25,10 @@ class PackResult(object):
         self.total_value = total_value
         self.chosen = chosen
 
+    @property
+    def total_weight(self):
+        return sum(item.weight for item in self.chosen)
+
 
 def _check_item(item):
     if type(item.weight) is not int:
