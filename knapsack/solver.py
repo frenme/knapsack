@@ -29,6 +29,9 @@ class PackResult(object):
     def total_weight(self):
         return sum(item.weight for item in self.chosen)
 
+    def __repr__(self):
+        return "PackResult(%r, %r)" % (self.total_value, [item.name for item in self.chosen])
+
 
 def _check_item(item):
     if type(item.weight) is not int:
