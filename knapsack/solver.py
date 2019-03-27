@@ -34,6 +34,8 @@ class PackResult(object):
 
 
 def _check_item(item):
+    if not isinstance(item.name, str) or item.name == "":
+        raise ValueError("name must not be empty")
     if type(item.weight) is not int:
         raise ValueError("weight must be an integer")
     if type(item.value) is not int:
