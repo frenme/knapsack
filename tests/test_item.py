@@ -1,6 +1,6 @@
 import unittest
 
-from knapsack.solver import Item
+from knapsack.solver import Item, solve
 
 
 class ItemTest(unittest.TestCase):
@@ -18,3 +18,11 @@ class ItemTest(unittest.TestCase):
     def test_ratio(self):
         self.assertEqual(1.5, Item("a", 2, 3).ratio)
         self.assertEqual(0.0, Item("b", 4, 0).ratio)
+
+    def test_empty_name_is_rejected(self):
+        with self.assertRaises(ValueError):
+            solve([Item("", 1, 1)], 3)
+
+    def test_name_must_be_text(self):
+        with self.assertRaises(ValueError):
+            solve([Item(5, 1, 1)], 3)
