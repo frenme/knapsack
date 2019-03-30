@@ -46,13 +46,17 @@ def _check_item(item):
         raise ValueError("value must be zero or more")
 
 
-def solve(items, capacity):
+def validate(items, capacity):
     if type(capacity) is not int:
         raise ValueError("capacity must be an integer")
     if capacity < 0:
         raise ValueError("capacity must be zero or more")
     for item in items:
         _check_item(item)
+
+
+def solve(items, capacity):
+    validate(items, capacity)
     count = len(items)
     table = []
     for _ in range(count + 1):
