@@ -1,0 +1,20 @@
+import unittest
+
+from knapsack.solver import Item, validate
+
+
+class ValidateTest(unittest.TestCase):
+    def test_accepts_good_input(self):
+        validate([Item("a", 1, 2)], 5)
+
+    def test_rejects_float_capacity(self):
+        with self.assertRaises(ValueError):
+            validate([], 2.5)
+
+    def test_rejects_zero_weight(self):
+        with self.assertRaises(ValueError):
+            validate([Item("a", 0, 2)], 5)
+
+    def test_rejects_negative_value(self):
+        with self.assertRaises(ValueError):
+            validate([Item("a", 1, -2)], 5)
