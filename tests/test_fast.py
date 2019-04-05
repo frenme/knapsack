@@ -14,3 +14,11 @@ class FastTest(unittest.TestCase):
 
     def test_no_items(self):
         self.assertEqual(0, best_value([], 9))
+
+    def test_negative_capacity(self):
+        with self.assertRaises(ValueError):
+            best_value([Item("a", 1, 1)], -1)
+
+    def test_bad_weight(self):
+        with self.assertRaises(ValueError):
+            best_value([Item("a", 0, 1)], 3)
