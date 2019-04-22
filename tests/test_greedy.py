@@ -1,7 +1,8 @@
 import unittest
 
+from helpers import random_items
 from knapsack.greedy import fractional, greedy
-from knapsack.solver import Item
+from knapsack.solver import Item, solve
 
 
 class GreedyTest(unittest.TestCase):
@@ -26,3 +27,10 @@ class GreedyTest(unittest.TestCase):
         self.assertAlmostEqual(14.0, total)
         self.assertEqual("a", parts[1][0].name)
         self.assertAlmostEqual(0.8, parts[1][1])
+
+    def test_fractional_is_never_below_exact(self):
+        for seed in range(30):
+            items = random_items(seed, 9)
+            for capacity in (3, 7, 12, 20):
+                total, parts = fractional(items, capacity)
+                self.assertTrue(total + 1e-9 >= solve(items, capacity).total_value)
