@@ -1,7 +1,8 @@
 import unittest
 
+from helpers import random_items
 from knapsack.brute import brute_force
-from knapsack.solver import Item
+from knapsack.solver import Item, solve
 
 
 class BruteTest(unittest.TestCase):
@@ -15,3 +16,9 @@ class BruteTest(unittest.TestCase):
         result = brute_force([Item("a", 9, 9)], 3)
         self.assertEqual(0, result.total_value)
         self.assertEqual([], result.chosen)
+
+    def test_matches_table_solver(self):
+        for seed in range(20):
+            items = random_items(seed, 8)
+            for capacity in (0, 4, 9, 15, 30):
+                self.assertEqual(solve(items, capacity).total_value, brute_force(items, capacity).total_value)
