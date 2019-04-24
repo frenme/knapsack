@@ -34,3 +34,9 @@ class GreedyTest(unittest.TestCase):
             for capacity in (3, 7, 12, 20):
                 total, parts = fractional(items, capacity)
                 self.assertTrue(total + 1e-9 >= solve(items, capacity).total_value)
+
+    def test_equal_ratios_go_by_name(self):
+        items = [Item("b", 2, 4), Item("a", 3, 6)]
+        result = greedy(items, 3)
+        self.assertEqual(["a"], [item.name for item in result.chosen])
+        self.assertEqual(6, result.total_value)
