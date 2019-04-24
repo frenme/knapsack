@@ -3,7 +3,7 @@ from knapsack.solver import PackResult, validate
 
 def greedy(items, capacity):
     validate(items, capacity)
-    order = sorted(items, key=lambda item: item.ratio, reverse=True)
+    order = sorted(items, key=lambda item: (-item.ratio, item.name))
     left = capacity
     total = 0
     chosen = []
