@@ -5,6 +5,8 @@ from knapsack.solver import PackResult, validate
 
 def brute_force(items, capacity):
     validate(items, capacity)
+    if len(items) > 18:
+        raise ValueError("too many items for brute force")
     best_value = 0
     best_set = ()
     for size in range(len(items) + 1):
