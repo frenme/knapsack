@@ -22,3 +22,7 @@ class BruteTest(unittest.TestCase):
             items = random_items(seed, 8)
             for capacity in (0, 4, 9, 15, 30):
                 self.assertEqual(solve(items, capacity).total_value, brute_force(items, capacity).total_value)
+
+    def test_too_many_items(self):
+        with self.assertRaises(ValueError):
+            brute_force(random_items(1, 19), 10)
