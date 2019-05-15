@@ -14,3 +14,8 @@ class ResultTest(unittest.TestCase):
     def test_repr(self):
         result = PackResult(7, [Item("a", 2, 3), Item("b", 3, 4)])
         self.assertEqual("PackResult(7, ['a', 'b'])", repr(result))
+
+    def test_counts_repeated_items(self):
+        item = Item("a", 2, 3)
+        result = PackResult(6, [item, item, Item("b", 1, 1)])
+        self.assertEqual({"a": 2, "b": 1}, result.counts())
