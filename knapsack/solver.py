@@ -29,6 +29,12 @@ class PackResult(object):
     def total_weight(self):
         return sum(item.weight for item in self.chosen)
 
+    def counts(self):
+        found = {}
+        for item in self.chosen:
+            found[item.name] = found.get(item.name, 0) + 1
+        return found
+
     def __repr__(self):
         return "PackResult(%r, %r)" % (self.total_value, [item.name for item in self.chosen])
 
