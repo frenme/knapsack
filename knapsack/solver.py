@@ -1,8 +1,9 @@
 class Item(object):
-    def __init__(self, name, weight, value):
+    def __init__(self, name, weight, value, count=1):
         self.name = name
         self.weight = weight
         self.value = value
+        self.count = count
 
     def __repr__(self):
         return "Item(%r, %r, %r)" % (self.name, self.weight, self.value)
@@ -10,7 +11,7 @@ class Item(object):
     def __eq__(self, other):
         if not isinstance(other, Item):
             return NotImplemented
-        return (self.name, self.weight, self.value) == (other.name, other.weight, other.value)
+        return (self.name, self.weight, self.value, self.count) == (other.name, other.weight, other.value, other.count)
 
     def __hash__(self):
         return hash((self.name, self.weight, self.value))
