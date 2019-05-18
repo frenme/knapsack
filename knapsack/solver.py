@@ -51,6 +51,8 @@ def _check_item(item):
         raise ValueError("weight must be positive")
     if item.value < 0:
         raise ValueError("value must be zero or more")
+    if type(item.count) is not int or item.count < 1:
+        raise ValueError("count must be one or more")
 
 
 def validate(items, capacity):
