@@ -1,7 +1,8 @@
 import unittest
 
+from helpers import random_items
 from knapsack.bnb import branch_and_bound
-from knapsack.solver import Item
+from knapsack.solver import Item, solve
 
 
 class BranchAndBoundTest(unittest.TestCase):
@@ -17,3 +18,9 @@ class BranchAndBoundTest(unittest.TestCase):
 
     def test_no_items(self):
         self.assertEqual(0, branch_and_bound([], 3).total_value)
+
+    def test_matches_table_solver(self):
+        for seed in range(40):
+            items = random_items(seed, 12)
+            for capacity in (0, 5, 11, 20, 40):
+                self.assertEqual(solve(items, capacity).total_value, branch_and_bound(items, capacity).total_value)
