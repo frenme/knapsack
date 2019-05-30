@@ -5,6 +5,7 @@ def branch_and_bound(items, capacity):
     validate(items, capacity)
     order = sorted(items, key=lambda item: (-item.ratio, item.name))
     best = [0, []]
+    visited = [0]
 
     def bound(index, weight, value):
         left = capacity - weight
@@ -21,6 +22,7 @@ def branch_and_bound(items, capacity):
         return total
 
     def walk(index, weight, value, picked):
+        visited[0] += 1
         if value > best[0]:
             best[0] = value
             best[1] = list(picked)
@@ -36,4 +38,6 @@ def branch_and_bound(items, capacity):
         walk(index + 1, weight, value, picked)
 
     walk(0, 0, 0, [])
-    return PackResult(best[0], best[1])
+    result = PackResult(best[0], best[1])
+    result.nodes = visited[0]
+    return result
