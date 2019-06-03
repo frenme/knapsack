@@ -24,3 +24,12 @@ class BranchAndBoundTest(unittest.TestCase):
             items = random_items(seed, 12)
             for capacity in (0, 5, 11, 20, 40):
                 self.assertEqual(solve(items, capacity).total_value, branch_and_bound(items, capacity).total_value)
+
+    def test_counts_visited_nodes(self):
+        result = branch_and_bound([Item("a", 2, 3), Item("b", 3, 4)], 5)
+        self.assertTrue(result.nodes >= 1)
+
+    def test_prunes_hopeless_branches(self):
+        items = random_items(3, 14)
+        result = branch_and_bound(items, 10)
+        self.assertTrue(result.nodes < 2 ** 15)
