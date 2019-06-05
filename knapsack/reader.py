@@ -8,15 +8,16 @@ def parse_lines(lines):
         if line == "" or line.startswith("#"):
             continue
         parts = line.split()
-        if len(parts) != 3:
+        if len(parts) not in (3, 4):
             raise ValueError("bad line %s" % line_no)
         name = parts[0]
         try:
             weight = int(parts[1])
             value = int(parts[2])
+            count = int(parts[3]) if len(parts) == 4 else 1
         except ValueError:
             raise ValueError("bad number on line %s" % line_no)
-        items.append(Item(name, weight, value))
+        items.append(Item(name, weight, value, count))
     return items
 
 
