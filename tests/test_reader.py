@@ -1,0 +1,19 @@
+import unittest
+
+from knapsack.reader import parse_lines
+
+
+class ReaderTest(unittest.TestCase):
+    def test_parses_items(self):
+        items = parse_lines(["# header", "", "book 2 3", "lamp 3 4"])
+        self.assertEqual(["book", "lamp"], [item.name for item in items])
+        self.assertEqual([2, 3], [item.weight for item in items])
+
+    def test_reports_line_number(self):
+        with self.assertRaises(ValueError) as caught:
+            parse_lines(["book 2 3", "lamp x 4"])
+        self.assertIn("line 2", str(caught.exception))
+
+    def test_rejects_short_line(self):
+        with self.assertRaises(ValueError):
+            parse_lines(["book 2"])
