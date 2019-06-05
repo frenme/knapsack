@@ -17,3 +17,11 @@ class ReaderTest(unittest.TestCase):
     def test_rejects_short_line(self):
         with self.assertRaises(ValueError):
             parse_lines(["book 2"])
+
+    def test_reads_count_column(self):
+        items = parse_lines(["book 2 3 4", "lamp 3 4"])
+        self.assertEqual([4, 1], [item.count for item in items])
+
+    def test_rejects_five_columns(self):
+        with self.assertRaises(ValueError):
+            parse_lines(["book 2 3 4 5"])
