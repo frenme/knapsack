@@ -4,7 +4,7 @@ from knapsack.solver import Item
 def parse_lines(lines):
     items = []
     for line_no, raw in enumerate(lines, start=1):
-        line = raw.strip()
+        line = raw.split("#", 1)[0].strip()
         if line == "" or line.startswith("#"):
             continue
         parts = line.split()
