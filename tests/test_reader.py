@@ -25,3 +25,7 @@ class ReaderTest(unittest.TestCase):
     def test_rejects_five_columns(self):
         with self.assertRaises(ValueError):
             parse_lines(["book 2 3 4 5"])
+
+    def test_ignores_inline_comments(self):
+        items = parse_lines(["book 2 3 # paper", "# lamp 3 4"])
+        self.assertEqual(["book"], [item.name for item in items])
