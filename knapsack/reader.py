@@ -3,6 +3,7 @@ from knapsack.solver import Item
 
 def parse_lines(lines):
     items = []
+    seen = set()
     for line_no, raw in enumerate(lines, start=1):
         line = raw.split("#", 1)[0].strip()
         if line == "" or line.startswith("#"):
@@ -11,6 +12,9 @@ def parse_lines(lines):
         if len(parts) not in (3, 4):
             raise ValueError("bad line %s" % line_no)
         name = parts[0]
+        if name in seen:
+            raise ValueError("duplicate name %s on line %s" % (name, line_no))
+        seen.add(name)
         try:
             weight = int(parts[1])
             value = int(parts[2])
