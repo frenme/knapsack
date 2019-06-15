@@ -29,3 +29,8 @@ class ReaderTest(unittest.TestCase):
     def test_ignores_inline_comments(self):
         items = parse_lines(["book 2 3 # paper", "# lamp 3 4"])
         self.assertEqual(["book"], [item.name for item in items])
+
+    def test_rejects_duplicate_names(self):
+        with self.assertRaises(ValueError) as caught:
+            parse_lines(["book 2 3", "book 4 5"])
+        self.assertIn("duplicate", str(caught.exception))
