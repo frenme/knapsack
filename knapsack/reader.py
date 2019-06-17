@@ -8,7 +8,7 @@ def parse_lines(lines):
         line = raw.split("#", 1)[0].strip()
         if line == "" or line.startswith("#"):
             continue
-        parts = line.split()
+        parts = line.replace(",", " ").split()
         if len(parts) not in (3, 4):
             raise ValueError("bad line %s" % line_no)
         name = parts[0]
