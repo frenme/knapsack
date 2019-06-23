@@ -34,3 +34,7 @@ class ReaderTest(unittest.TestCase):
         with self.assertRaises(ValueError) as caught:
             parse_lines(["book 2 3", "book 4 5"])
         self.assertIn("duplicate", str(caught.exception))
+
+    def test_accepts_commas(self):
+        items = parse_lines(["book,2,3", "lamp, 3, 4"])
+        self.assertEqual([3, 4], [item.value for item in items])
