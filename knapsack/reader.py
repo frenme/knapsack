@@ -1,3 +1,5 @@
+import csv
+
 from knapsack.solver import Item
 
 
@@ -31,3 +33,18 @@ def read_items(path):
         return parse_lines(handle)
     finally:
         handle.close()
+
+
+def read_csv_items(path):
+    items = []
+    with open(path, "r", newline="") as handle:
+        for line_no, row in enumerate(csv.DictReader(handle), start=2):
+            try:
+                name = row["name"]
+                weight = int(row["weight"])
+                value = int(row["value"])
+                count = int(row.get("count") or 1)
+            except (KeyError, TypeError, ValueError):
+                raise ValueError("bad row on line %s" % line_no)
+            items.append(Item(name, weight, value, count))
+    return items
