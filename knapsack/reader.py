@@ -1,4 +1,5 @@
 import csv
+import json
 
 from knapsack.solver import Item
 
@@ -47,4 +48,18 @@ def read_csv_items(path):
             except (KeyError, TypeError, ValueError):
                 raise ValueError("bad row on line %s" % line_no)
             items.append(Item(name, weight, value, count))
+    return items
+
+
+def read_json_items(path):
+    with open(path, "r") as handle:
+        data = json.load(handle)
+    if not isinstance(data, list):
+        raise ValueError("json must be a list")
+    items = []
+    for index, row in enumerate(data, start=1):
+        try:
+            items.append(Item(row["name"], row["weight"], row["value"], row.get("count", 1)))
+        except (KeyError, TypeError, AttributeError):
+            raise ValueError("bad item %s" % index)
     return items
