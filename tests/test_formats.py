@@ -1,7 +1,7 @@
 import unittest
 
 from helpers import remove_quietly, write_temp
-from knapsack.reader import read_csv_items
+from knapsack.reader import read_csv_items, read_json_items
 
 
 class CsvReaderTest(unittest.TestCase):
@@ -27,5 +27,31 @@ class CsvReaderTest(unittest.TestCase):
         try:
             with self.assertRaises(ValueError):
                 read_csv_items(path)
+        finally:
+            remove_quietly(path)
+
+
+class JsonReaderTest(unittest.TestCase):
+    def test_reads_list(self):
+        path = write_temp('[{"name": "book", "weight": 2, "value": 3}]', ".json")
+        try:
+            items = read_json_items(path)
+        finally:
+            remove_quietly(path)
+        self.assertEqual("book", items[0].name)
+
+    def test_rejects_object(self):
+        path = write_temp('{"name": "book"}', ".json")
+        try:
+            with self.assertRaises(ValueError):
+                read_json_items(path)
+        finally:
+            remove_quietly(path)
+
+    def test_rejects_missing_field(self):
+        path = write_temp('[{"name": "book", "weight": 2}]', ".json")
+        try:
+            with self.assertRaises(ValueError):
+                read_json_items(path)
         finally:
             remove_quietly(path)
