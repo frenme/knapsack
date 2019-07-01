@@ -63,3 +63,11 @@ def read_json_items(path):
         except (KeyError, TypeError, AttributeError):
             raise ValueError("bad item %s" % index)
     return items
+
+
+def read_any(path):
+    if path.endswith(".csv"):
+        return read_csv_items(path)
+    if path.endswith(".json"):
+        return read_json_items(path)
+    return read_items(path)
