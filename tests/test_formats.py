@@ -1,7 +1,7 @@
 import unittest
 
 from helpers import remove_quietly, write_temp
-from knapsack.reader import read_csv_items, read_json_items
+from knapsack.reader import read_any, read_csv_items, read_json_items
 
 
 class CsvReaderTest(unittest.TestCase):
@@ -55,3 +55,18 @@ class JsonReaderTest(unittest.TestCase):
                 read_json_items(path)
         finally:
             remove_quietly(path)
+
+
+class DispatchTest(unittest.TestCase):
+    def test_picks_reader_by_extension(self):
+        csv_path = write_temp("name,weight,value\nbook,2,3\n", ".csv")
+        json_path = write_temp('[{"name": "lamp", "weight": 3, "value": 4}]', ".json")
+        text_path = write_temp("radio 4 5\n", ".txt")
+        try:
+            self.assertEqual("book", read_any(csv_path)[0].name)
+            self.assertEqual("lamp", read_any(json_path)[0].name)
+            self.assertEqual("radio", read_any(text_path)[0].name)
+        finally:
+            remove_quietly(csv_path)
+            remove_quietly(json_path)
+            remove_quietly(text_path)
