@@ -5,3 +5,16 @@ def format_text(result):
     for item in result.chosen:
         lines.append("%s %s %s" % (item.name, item.weight, item.value))
     return "\n".join(lines)
+
+
+def format_table(result):
+    rows = [("name", "weight", "value")]
+    for item in result.chosen:
+        rows.append((item.name, str(item.weight), str(item.value)))
+    widths = [max(len(row[column]) for row in rows) for column in range(3)]
+    lines = []
+    for row in rows:
+        cells = [row[column].ljust(widths[column]) for column in range(3)]
+        lines.append("  ".join(cells).rstrip())
+    lines.append("total %s" % result.total_value)
+    return "\n".join(lines)
