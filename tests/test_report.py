@@ -1,6 +1,7 @@
+import json
 import unittest
 
-from knapsack.report import format_table, format_text
+from knapsack.report import format_json, format_table, format_text
 from knapsack.solver import Item, PackResult
 
 
@@ -21,3 +22,12 @@ class TableTest(unittest.TestCase):
         self.assertEqual("book  2       3", lines[1])
         self.assertEqual("a     30      4", lines[2])
         self.assertEqual("total 7", lines[3])
+
+
+class JsonTest(unittest.TestCase):
+    def test_round_trip(self):
+        result = PackResult(7, [Item("a", 2, 3), Item("b", 3, 4)])
+        data = json.loads(format_json(result))
+        self.assertEqual(7, data["value"])
+        self.assertEqual(5, data["weight"])
+        self.assertEqual(["a", "b"], [row["name"] for row in data["items"]])
