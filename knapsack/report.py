@@ -1,3 +1,6 @@
+import json
+
+
 def format_text(result):
     lines = ["value %s" % result.total_value]
     if len(result.chosen) == 0:
@@ -18,3 +21,11 @@ def format_table(result):
         lines.append("  ".join(cells).rstrip())
     lines.append("total %s" % result.total_value)
     return "\n".join(lines)
+
+
+def format_json(result):
+    rows = []
+    for item in result.chosen:
+        rows.append({"name": item.name, "weight": item.weight, "value": item.value})
+    data = {"value": result.total_value, "weight": result.total_weight, "items": rows}
+    return json.dumps(data, sort_keys=True)
