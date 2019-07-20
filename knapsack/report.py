@@ -29,3 +29,10 @@ def format_json(result):
         rows.append({"name": item.name, "weight": item.weight, "value": item.value})
     data = {"value": result.total_value, "weight": result.total_weight, "items": rows}
     return json.dumps(data, sort_keys=True)
+
+
+def format_csv(result):
+    lines = ["name,weight,value"]
+    for item in result.chosen:
+        lines.append("%s,%s,%s" % (item.name, item.weight, item.value))
+    return "\n".join(lines)
