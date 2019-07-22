@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from knapsack.report import format_json, format_table, format_text
+from knapsack.report import format_csv, format_json, format_table, format_text
 from knapsack.solver import Item, PackResult
 
 
@@ -31,3 +31,12 @@ class JsonTest(unittest.TestCase):
         self.assertEqual(7, data["value"])
         self.assertEqual(5, data["weight"])
         self.assertEqual(["a", "b"], [row["name"] for row in data["items"]])
+
+
+class CsvTest(unittest.TestCase):
+    def test_header_and_rows(self):
+        result = PackResult(7, [Item("a", 2, 3), Item("b", 3, 4)])
+        self.assertEqual("name,weight,value\na,2,3\nb,3,4", format_csv(result))
+
+    def test_only_header_without_items(self):
+        self.assertEqual("name,weight,value", format_csv(PackResult(0, [])))
