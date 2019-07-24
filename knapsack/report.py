@@ -36,3 +36,10 @@ def format_csv(result):
     for item in result.chosen:
         lines.append("%s,%s,%s" % (item.name, item.weight, item.value))
     return "\n".join(lines)
+
+
+def format_usage(result, capacity):
+    if capacity == 0:
+        return "weight 0 of 0"
+    percent = 100.0 * result.total_weight / capacity
+    return "weight %s of %s (%.0f%%)" % (result.total_weight, capacity, percent)
