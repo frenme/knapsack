@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from knapsack.report import format_csv, format_json, format_table, format_text
+from knapsack.report import format_csv, format_json, format_table, format_text, format_usage
 from knapsack.solver import Item, PackResult
 
 
@@ -40,3 +40,12 @@ class CsvTest(unittest.TestCase):
 
     def test_only_header_without_items(self):
         self.assertEqual("name,weight,value", format_csv(PackResult(0, [])))
+
+
+class UsageTest(unittest.TestCase):
+    def test_percent(self):
+        result = PackResult(7, [Item("a", 2, 3), Item("b", 3, 4)])
+        self.assertEqual("weight 5 of 10 (50%)", format_usage(result, 10))
+
+    def test_zero_capacity(self):
+        self.assertEqual("weight 0 of 0", format_usage(PackResult(0, []), 0))
