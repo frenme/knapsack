@@ -30,6 +30,9 @@ class PackResult(object):
     def total_weight(self):
         return sum(item.weight for item in self.chosen)
 
+    def leftover(self, capacity):
+        return capacity - self.total_weight
+
     def counts(self):
         found = {}
         for item in self.chosen:
