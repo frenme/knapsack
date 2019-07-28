@@ -19,3 +19,8 @@ class ResultTest(unittest.TestCase):
         item = Item("a", 2, 3)
         result = PackResult(6, [item, item, Item("b", 1, 1)])
         self.assertEqual({"a": 2, "b": 1}, result.counts())
+
+    def test_leftover(self):
+        result = PackResult(7, [Item("a", 2, 3), Item("b", 3, 4)])
+        self.assertEqual(5, result.leftover(10))
+        self.assertEqual(0, result.leftover(5))
