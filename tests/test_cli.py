@@ -40,3 +40,14 @@ class CliTest(unittest.TestCase):
             with self.assertRaises(SystemExit) as caught:
                 main([self.path, "many"])
         self.assertEqual(2, caught.exception.code)
+
+    def test_algo_option(self):
+        for name in ("dp", "greedy", "brute", "bnb", "bounded"):
+            code, text = run([self.path, "5", "--algo", name])
+            self.assertEqual(0, code)
+            self.assertIn("value 7", text)
+
+    def test_unknown_algo(self):
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                main([self.path, "5", "--algo", "magic"])
