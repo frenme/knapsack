@@ -6,7 +6,7 @@ from knapsack.bounded import bounded
 from knapsack.brute import brute_force
 from knapsack.greedy import greedy
 from knapsack.reader import read_items
-from knapsack.report import format_text
+from knapsack.report import format_csv, format_json, format_table, format_text
 from knapsack.solver import solve
 from knapsack.unbounded import unbounded
 
@@ -19,12 +19,20 @@ ALGOS = {
     "bounded": bounded,
 }
 
+FORMATS = {
+    "text": format_text,
+    "table": format_table,
+    "json": format_json,
+    "csv": format_csv,
+}
+
 
 def build_parser():
     parser = argparse.ArgumentParser(prog="knapsack")
     parser.add_argument("path")
     parser.add_argument("capacity", type=int)
     parser.add_argument("--algo", choices=sorted(ALGOS), default="dp")
+    parser.add_argument("--format", choices=sorted(FORMATS), default="text")
     return parser
 
 
@@ -36,8 +44,9 @@ def main(argv=None):
     except ValueError as error:
         print("error: %s" % error)
         return 1
-    print(format_text(result))
-    print("time O(n*W) memory O(n*W)")
+    print(FORMATS[args.format](result))
+    if args.format == "text":
+        print("time O(n*W) memory O(n*W)")
     return 0
 
 
