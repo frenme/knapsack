@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import os
 import unittest
 
@@ -51,3 +52,12 @@ class CliTest(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit):
                 main([self.path, "5", "--algo", "magic"])
+
+    def test_json_format(self):
+        code, text = run([self.path, "5", "--format", "json"])
+        self.assertEqual(0, code)
+        self.assertEqual(7, json.loads(text)["value"])
+
+    def test_csv_format(self):
+        code, text = run([self.path, "5", "--format", "csv"])
+        self.assertTrue(text.startswith("name,weight,value"))
