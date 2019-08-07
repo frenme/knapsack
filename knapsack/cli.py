@@ -27,12 +27,22 @@ FORMATS = {
 }
 
 
+SORTS = {
+    "none": None,
+    "name": lambda item: item.name,
+    "weight": lambda item: item.weight,
+    "value": lambda item: -item.value,
+    "ratio": lambda item: -item.ratio,
+}
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="knapsack")
     parser.add_argument("path")
     parser.add_argument("capacity", type=int)
     parser.add_argument("--algo", choices=sorted(ALGOS), default="dp")
     parser.add_argument("--format", choices=sorted(FORMATS), default="text")
+    parser.add_argument("--sort", choices=sorted(SORTS), default="none")
     return parser
 
 
@@ -44,6 +54,8 @@ def main(argv=None):
     except ValueError as error:
         print("error: %s" % error)
         return 1
+    if SORTS[args.sort] is not None:
+        result.chosen = sorted(result.chosen, key=SORTS[args.sort])
     print(FORMATS[args.format](result))
     if args.format == "text":
         print("time O(n*W) memory O(n*W)")
