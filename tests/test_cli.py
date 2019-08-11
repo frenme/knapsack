@@ -61,3 +61,13 @@ class CliTest(unittest.TestCase):
     def test_csv_format(self):
         code, text = run([self.path, "5", "--format", "csv"])
         self.assertTrue(text.startswith("name,weight,value"))
+
+    def test_sort_by_name(self):
+        code, text = run([self.path, "7", "--sort", "name"])
+        names = [line.split()[0] for line in text.split("\n")[1:4]]
+        self.assertEqual(sorted(names), names)
+
+    def test_sort_by_value_puts_best_first(self):
+        code, text = run([self.path, "9", "--sort", "value"])
+        first = text.split("\n")[1].split()
+        self.assertEqual("radio", first[0])
