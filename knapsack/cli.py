@@ -43,6 +43,7 @@ def build_parser():
     parser.add_argument("--algo", choices=sorted(ALGOS), default="dp")
     parser.add_argument("--format", choices=sorted(FORMATS), default="text")
     parser.add_argument("--sort", choices=sorted(SORTS), default="none")
+    parser.add_argument("--quiet", action="store_true")
     return parser
 
 
@@ -56,6 +57,9 @@ def main(argv=None):
         return 1
     if SORTS[args.sort] is not None:
         result.chosen = sorted(result.chosen, key=SORTS[args.sort])
+    if args.quiet:
+        print(result.total_value)
+        return 0
     print(FORMATS[args.format](result))
     if args.format == "text":
         print("time O(n*W) memory O(n*W)")
