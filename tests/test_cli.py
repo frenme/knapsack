@@ -71,3 +71,8 @@ class CliTest(unittest.TestCase):
         code, text = run([self.path, "9", "--sort", "value"])
         first = text.split("\n")[1].split()
         self.assertEqual("radio", first[0])
+
+    def test_quiet_prints_only_value(self):
+        code, text = run([self.path, "5", "--quiet"])
+        self.assertEqual(0, code)
+        self.assertEqual("7\n", text)
