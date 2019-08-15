@@ -3,6 +3,7 @@ import io
 import json
 import os
 import unittest
+from unittest import mock
 
 from helpers import remove_quietly, write_temp
 from knapsack.cli import main
@@ -76,3 +77,9 @@ class CliTest(unittest.TestCase):
         code, text = run([self.path, "5", "--quiet"])
         self.assertEqual(0, code)
         self.assertEqual("7\n", text)
+
+    def test_reads_stdin(self):
+        with mock.patch("sys.stdin", io.StringIO("book 2 3\nlamp 3 4\n")):
+            code, text = run(["-", "5"])
+        self.assertEqual(0, code)
+        self.assertIn("value 7", text)
