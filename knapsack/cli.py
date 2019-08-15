@@ -5,7 +5,7 @@ from knapsack.bnb import branch_and_bound
 from knapsack.bounded import bounded
 from knapsack.brute import brute_force
 from knapsack.greedy import greedy
-from knapsack.reader import read_items
+from knapsack.reader import parse_lines, read_items
 from knapsack.report import format_csv, format_json, format_table, format_text
 from knapsack.solver import solve
 from knapsack.unbounded import unbounded
@@ -50,7 +50,10 @@ def build_parser():
 def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
-        items = read_items(args.path)
+        if args.path == "-":
+            items = parse_lines(sys.stdin)
+        else:
+            items = read_items(args.path)
         result = ALGOS[args.algo](items, args.capacity)
     except ValueError as error:
         print("error: %s" % error)
