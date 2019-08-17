@@ -55,7 +55,7 @@ def main(argv=None):
         else:
             items = read_items(args.path)
         result = ALGOS[args.algo](items, args.capacity)
-    except ValueError as error:
+    except (OSError, ValueError) as error:
         print("error: %s" % error)
         return 1
     if SORTS[args.sort] is not None:
