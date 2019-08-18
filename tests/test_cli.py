@@ -83,3 +83,8 @@ class CliTest(unittest.TestCase):
             code, text = run(["-", "5"])
         self.assertEqual(0, code)
         self.assertIn("value 7", text)
+
+    def test_missing_file(self):
+        code, text = run([self.path + ".missing", "5"])
+        self.assertEqual(1, code)
+        self.assertIn("error:", text)
