@@ -1,6 +1,7 @@
 import argparse
 import sys
 
+from knapsack import __version__
 from knapsack.bnb import branch_and_bound
 from knapsack.bounded import bounded
 from knapsack.brute import brute_force
@@ -38,6 +39,7 @@ SORTS = {
 
 def build_parser():
     parser = argparse.ArgumentParser(prog="knapsack")
+    parser.add_argument("--version", action="version", version="knapsack " + __version__)
     parser.add_argument("path")
     parser.add_argument("capacity", type=int)
     parser.add_argument("--algo", choices=sorted(ALGOS), default="dp")
