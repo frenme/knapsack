@@ -88,3 +88,11 @@ class CliTest(unittest.TestCase):
         code, text = run([self.path + ".missing", "5"])
         self.assertEqual(1, code)
         self.assertIn("error:", text)
+
+    def test_version(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            with self.assertRaises(SystemExit) as caught:
+                main(["--version"])
+        self.assertEqual(0, caught.exception.code)
+        self.assertIn("knapsack 0.1.0", out.getvalue())
