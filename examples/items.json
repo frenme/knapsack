@@ -1,0 +1,6 @@
+[
+  {"name": "book", "weight": 1, "value": 2},
+  {"name": "lamp", "weight": 3, "value": 4},
+  {"name": "radio", "weight": 4, "value": 5},
+  {"name": "pen", "weight": 1, "value": 1}
+]
