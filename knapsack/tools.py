@@ -16,3 +16,22 @@ def values_for_capacities(items, capacities):
             if candidate > row[cap]:
                 row[cap] = candidate
     return [row[capacity] for capacity in capacities]
+
+
+def min_weight_for_value(items, target):
+    validate(items, 0)
+    if type(target) is not int or target < 0:
+        raise ValueError("target must be zero or more")
+    if target == 0:
+        return 0
+    limit = sum(item.weight for item in items) + 1
+    best = [limit] * (target + 1)
+    best[0] = 0
+    for item in items:
+        for goal in range(target, 0, -1):
+            before = max(0, goal - item.value)
+            if best[before] + item.weight < best[goal]:
+                best[goal] = best[before] + item.weight
+    if best[target] >= limit:
+        return None
+    return best[target]
