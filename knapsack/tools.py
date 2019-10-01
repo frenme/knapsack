@@ -35,3 +35,14 @@ def min_weight_for_value(items, target):
     if best[target] >= limit:
         return None
     return best[target]
+
+
+def can_make(numbers, target):
+    if target < 0:
+        return False
+    reach = 1
+    for number in numbers:
+        if number < 0:
+            raise ValueError("numbers must not be negative")
+        reach |= reach << number
+    return bool((reach >> target) & 1)
