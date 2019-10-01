@@ -29,3 +29,18 @@ class MinWeightTest(unittest.TestCase):
 
     def test_zero_target(self):
         self.assertEqual(0, tools.min_weight_for_value(ITEMS, 0))
+
+
+class SubsetSumTest(unittest.TestCase):
+    def test_reachable_sums(self):
+        numbers = [3, 34, 4, 12, 5, 2]
+        self.assertTrue(tools.can_make(numbers, 9))
+        self.assertFalse(tools.can_make(numbers, 30))
+
+    def test_empty_set(self):
+        self.assertTrue(tools.can_make([], 0))
+        self.assertFalse(tools.can_make([], 1))
+
+    def test_negative_number(self):
+        with self.assertRaises(ValueError):
+            tools.can_make([1, -2], 1)
