@@ -46,3 +46,10 @@ def can_make(numbers, target):
             raise ValueError("numbers must not be negative")
         reach |= reach << number
     return bool((reach >> target) & 1)
+
+
+def can_split(numbers):
+    total = sum(numbers)
+    if total % 2 == 1:
+        return False
+    return can_make(numbers, total // 2)
