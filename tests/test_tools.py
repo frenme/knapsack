@@ -44,3 +44,12 @@ class SubsetSumTest(unittest.TestCase):
     def test_negative_number(self):
         with self.assertRaises(ValueError):
             tools.can_make([1, -2], 1)
+
+
+class PartitionTest(unittest.TestCase):
+    def test_can_split(self):
+        self.assertTrue(tools.can_split([1, 5, 11, 5]))
+
+    def test_cannot_split(self):
+        self.assertFalse(tools.can_split([1, 2, 5]))
+        self.assertFalse(tools.can_split([1, 2, 4]))
