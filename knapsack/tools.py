@@ -53,3 +53,15 @@ def can_split(numbers):
     if total % 2 == 1:
         return False
     return can_make(numbers, total // 2)
+
+
+def solve_exact(items, capacity):
+    validate(items, capacity)
+    row = [None] * (capacity + 1)
+    row[0] = 0
+    for item in items:
+        for cap in range(capacity, item.weight - 1, -1):
+            before = row[cap - item.weight]
+            if before is not None and (row[cap] is None or before + item.value > row[cap]):
+                row[cap] = before + item.value
+    return row[capacity]
