@@ -53,3 +53,17 @@ class PartitionTest(unittest.TestCase):
     def test_cannot_split(self):
         self.assertFalse(tools.can_split([1, 2, 5]))
         self.assertFalse(tools.can_split([1, 2, 4]))
+
+
+class ExactFillTest(unittest.TestCase):
+    def test_fills_exactly(self):
+        items = [Item("a", 2, 3), Item("b", 3, 4)]
+        self.assertEqual(7, tools.solve_exact(items, 5))
+        self.assertEqual(4, tools.solve_exact(items, 3))
+
+    def test_cannot_fill(self):
+        items = [Item("a", 2, 3), Item("b", 3, 4)]
+        self.assertIsNone(tools.solve_exact(items, 4))
+
+    def test_zero_capacity(self):
+        self.assertEqual(0, tools.solve_exact([Item("a", 2, 3)], 0))
