@@ -65,3 +65,17 @@ def solve_exact(items, capacity):
             if before is not None and (row[cap] is None or before + item.value > row[cap]):
                 row[cap] = before + item.value
     return row[capacity]
+
+
+def best_with_limit(items, capacity, limit):
+    validate(items, capacity)
+    if type(limit) is not int or limit < 0:
+        raise ValueError("limit must be zero or more")
+    rows = [[0] * (capacity + 1) for _ in range(limit + 1)]
+    for item in items:
+        for used in range(limit, 0, -1):
+            for cap in range(capacity, item.weight - 1, -1):
+                candidate = rows[used - 1][cap - item.weight] + item.value
+                if candidate > rows[used][cap]:
+                    rows[used][cap] = candidate
+    return rows[limit][capacity]
