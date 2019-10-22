@@ -79,3 +79,17 @@ def best_with_limit(items, capacity, limit):
                 if candidate > rows[used][cap]:
                     rows[used][cap] = candidate
     return rows[limit][capacity]
+
+
+def build_table(items, capacity):
+    validate(items, capacity)
+    table = [[0] * (capacity + 1)]
+    for item in items:
+        previous = table[-1]
+        row = list(previous)
+        for cap in range(item.weight, capacity + 1):
+            candidate = previous[cap - item.weight] + item.value
+            if candidate > row[cap]:
+                row[cap] = candidate
+        table.append(row)
+    return table
