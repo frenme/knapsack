@@ -67,3 +67,15 @@ class ExactFillTest(unittest.TestCase):
 
     def test_zero_capacity(self):
         self.assertEqual(0, tools.solve_exact([Item("a", 2, 3)], 0))
+
+
+class LimitTest(unittest.TestCase):
+    def test_limits_item_count(self):
+        self.assertEqual(0, tools.best_with_limit(ITEMS, 9, 0))
+        self.assertEqual(5, tools.best_with_limit(ITEMS, 9, 1))
+        self.assertEqual(9, tools.best_with_limit(ITEMS, 9, 2))
+        self.assertEqual(12, tools.best_with_limit(ITEMS, 9, 3))
+
+    def test_negative_limit(self):
+        with self.assertRaises(ValueError):
+            tools.best_with_limit(ITEMS, 9, -1)
