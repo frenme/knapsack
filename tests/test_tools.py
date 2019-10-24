@@ -79,3 +79,14 @@ class LimitTest(unittest.TestCase):
     def test_negative_limit(self):
         with self.assertRaises(ValueError):
             tools.best_with_limit(ITEMS, 9, -1)
+
+
+class TableTest(unittest.TestCase):
+    def test_rows(self):
+        table = tools.build_table([Item("a", 2, 3), Item("b", 3, 4)], 5)
+        self.assertEqual([0, 0, 0, 0, 0, 0], table[0])
+        self.assertEqual([0, 0, 3, 3, 3, 3], table[1])
+        self.assertEqual([0, 0, 3, 4, 4, 7], table[2])
+
+    def test_no_items(self):
+        self.assertEqual([[0, 0, 0]], tools.build_table([], 2))
