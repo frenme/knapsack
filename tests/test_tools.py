@@ -90,3 +90,13 @@ class TableTest(unittest.TestCase):
 
     def test_no_items(self):
         self.assertEqual([[0, 0, 0]], tools.build_table([], 2))
+
+
+class ExplainTest(unittest.TestCase):
+    def test_takes_both(self):
+        items = [Item("a", 2, 3), Item("b", 3, 4)]
+        self.assertEqual(["take a", "take b"], tools.explain(items, 5))
+
+    def test_skips_lighter_value(self):
+        items = [Item("a", 2, 3), Item("b", 3, 4)]
+        self.assertEqual(["skip a", "take b"], tools.explain(items, 3))
