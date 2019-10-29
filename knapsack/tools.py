@@ -93,3 +93,18 @@ def build_table(items, capacity):
                 row[cap] = candidate
         table.append(row)
     return table
+
+
+def explain(items, capacity):
+    table = build_table(items, capacity)
+    lines = []
+    cap = capacity
+    for index in range(len(items), 0, -1):
+        item = items[index - 1]
+        if table[index][cap] != table[index - 1][cap]:
+            lines.append("take %s" % item.name)
+            cap -= item.weight
+        else:
+            lines.append("skip %s" % item.name)
+    lines.reverse()
+    return lines
