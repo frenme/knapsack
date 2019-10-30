@@ -108,3 +108,11 @@ def explain(items, capacity):
             lines.append("skip %s" % item.name)
     lines.reverse()
     return lines
+
+
+def lightest(items):
+    best = None
+    for item in items:
+        if best is None or item.weight < best.weight:
+            best = item
+    return best
