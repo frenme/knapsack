@@ -100,3 +100,15 @@ class ExplainTest(unittest.TestCase):
     def test_skips_lighter_value(self):
         items = [Item("a", 2, 3), Item("b", 3, 4)]
         self.assertEqual(["skip a", "take b"], tools.explain(items, 3))
+
+
+class LightestTest(unittest.TestCase):
+    def test_finds_lightest(self):
+        self.assertEqual("a", tools.lightest(ITEMS).name)
+
+    def test_first_wins_on_tie(self):
+        items = [Item("x", 2, 1), Item("y", 2, 9)]
+        self.assertEqual("x", tools.lightest(items).name)
+
+    def test_empty_list(self):
+        self.assertIsNone(tools.lightest([]))
