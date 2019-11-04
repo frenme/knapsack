@@ -116,3 +116,7 @@ def lightest(items):
         if best is None or item.weight < best.weight:
             best = item
     return best
+
+
+def fit_items(items, capacity):
+    return [item for item in items if item.weight <= capacity]
