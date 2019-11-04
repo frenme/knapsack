@@ -112,3 +112,11 @@ class LightestTest(unittest.TestCase):
 
     def test_empty_list(self):
         self.assertIsNone(tools.lightest([]))
+
+
+class FitTest(unittest.TestCase):
+    def test_drops_heavy_items(self):
+        self.assertEqual(["a", "b"], [item.name for item in tools.fit_items(ITEMS, 3)])
+
+    def test_nothing_fits(self):
+        self.assertEqual([], tools.fit_items(ITEMS, 1))
