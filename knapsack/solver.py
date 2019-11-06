@@ -1,3 +1,6 @@
+from math import gcd
+
+
 class Item(object):
     def __init__(self, name, weight, value, count=1):
         self.name = name
@@ -92,3 +95,14 @@ def solve(items, capacity):
             cap -= item.weight
     chosen.reverse()
     return PackResult(table[count][capacity], chosen)
+
+
+def reduce_weights(items, capacity):
+    validate(items, capacity)
+    divisor = capacity
+    for item in items:
+        divisor = gcd(divisor, item.weight)
+    if divisor <= 1:
+        return items, capacity
+    scaled = [Item(item.name, item.weight // divisor, item.value, item.count) for item in items]
+    return scaled, capacity // divisor
