@@ -1,6 +1,6 @@
 import unittest
 
-from knapsack.solver import Item, reduce_weights
+from knapsack.solver import Item, reduce_weights, solve
 
 
 class ReduceWeightsTest(unittest.TestCase):
@@ -16,3 +16,10 @@ class ReduceWeightsTest(unittest.TestCase):
         scaled, small = reduce_weights(items, 5)
         self.assertEqual([2, 3], [item.weight for item in scaled])
         self.assertEqual(5, small)
+
+    def test_solve_with_big_weights(self):
+        items = [Item("a", 2000, 3), Item("b", 3000, 4)]
+        result = solve(items, 5000)
+        self.assertEqual(7, result.total_value)
+        self.assertEqual(["a", "b"], [item.name for item in result.chosen])
+        self.assertEqual(5000, result.total_weight)

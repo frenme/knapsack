@@ -72,14 +72,15 @@ def validate(items, capacity):
 
 def solve(items, capacity):
     validate(items, capacity)
+    scaled, small = reduce_weights(items, capacity)
     count = len(items)
     table = []
     for _ in range(count + 1):
-        table.append([0] * (capacity + 1))
+        table.append([0] * (small + 1))
     for index in range(1, count + 1):
-        weight = items[index - 1].weight
-        value = items[index - 1].value
-        for cap in range(capacity + 1):
+        weight = scaled[index - 1].weight
+        value = scaled[index - 1].value
+        for cap in range(small + 1):
             best = table[index - 1][cap]
             if weight <= cap:
                 with_item = table[index - 1][cap - weight] + value
@@ -87,14 +88,13 @@ def solve(items, capacity):
                     best = with_item
             table[index][cap] = best
     chosen = []
-    cap = capacity
+    cap = small
     for index in range(count, 0, -1):
         if table[index][cap] != table[index - 1][cap]:
-            item = items[index - 1]
-            chosen.append(item)
-            cap -= item.weight
+            chosen.append(items[index - 1])
+            cap -= scaled[index - 1].weight
     chosen.reverse()
-    return PackResult(table[count][capacity], chosen)
+    return PackResult(table[count][small], chosen)
 
 
 def reduce_weights(items, capacity):
