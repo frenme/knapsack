@@ -73,6 +73,8 @@ def validate(items, capacity):
 def solve(items, capacity):
     validate(items, capacity)
     scaled, small = reduce_weights(items, capacity)
+    if (len(items) + 1) * (small + 1) > 50000000:
+        raise ValueError("table is too large")
     count = len(items)
     table = []
     for _ in range(count + 1):
