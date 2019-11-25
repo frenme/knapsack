@@ -1,6 +1,6 @@
 import unittest
 
-from knapsack.solver import Item, validate
+from knapsack.solver import Item, solve, validate
 
 
 class ValidateTest(unittest.TestCase):
@@ -18,3 +18,7 @@ class ValidateTest(unittest.TestCase):
     def test_rejects_negative_value(self):
         with self.assertRaises(ValueError):
             validate([Item("a", 1, -2)], 5)
+
+    def test_huge_table_is_rejected(self):
+        with self.assertRaises(ValueError):
+            solve([Item("a", 1, 1)], 10 ** 9)
