@@ -1,5 +1,6 @@
 import argparse
 import sys
+import time
 
 from knapsack import __version__
 from knapsack.bnb import branch_and_bound
@@ -46,11 +47,13 @@ def build_parser():
     parser.add_argument("--format", choices=sorted(FORMATS), default="text")
     parser.add_argument("--sort", choices=sorted(SORTS), default="none")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--verbose", action="store_true")
     return parser
 
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
+    start = time.time()
     try:
         if args.path == "-":
             items = parse_lines(sys.stdin)
@@ -68,6 +71,8 @@ def main(argv=None):
     print(FORMATS[args.format](result))
     if args.format == "text":
         print("time O(n*W) memory O(n*W)")
+    if args.verbose:
+        print("seconds %.4f" % (time.time() - start))
     return 0
 
 
