@@ -96,3 +96,12 @@ class CliTest(unittest.TestCase):
                 main(["--version"])
         self.assertEqual(0, caught.exception.code)
         self.assertIn("knapsack 0.1.0", out.getvalue())
+
+    def test_verbose_prints_seconds(self):
+        code, text = run([self.path, "5", "--verbose"])
+        self.assertEqual(0, code)
+        self.assertIn("seconds ", text)
+
+    def test_no_seconds_without_verbose(self):
+        code, text = run([self.path, "5"])
+        self.assertNotIn("seconds", text)
