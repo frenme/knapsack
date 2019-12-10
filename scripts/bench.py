@@ -21,9 +21,11 @@ def timed(function, items, capacity):
 
 
 def main():
-    items = make_items(200, 1)
-    for name, function in (("table", solve), ("fast", best_value), ("greedy", greedy)):
-        print("%s %.4f" % (name, timed(function, items, 2000)))
+    sizes = [int(arg) for arg in sys.argv[1:]] or [50, 200]
+    for size in sizes:
+        items = make_items(size, 1)
+        for name, function in (("table", solve), ("fast", best_value), ("greedy", greedy)):
+            print("%s %d %.4f" % (name, size, timed(function, items, 2000)))
 
 
 if __name__ == "__main__":
