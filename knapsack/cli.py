@@ -41,13 +41,13 @@ SORTS = {
 def build_parser():
     parser = argparse.ArgumentParser(prog="knapsack")
     parser.add_argument("--version", action="version", version="knapsack " + __version__)
-    parser.add_argument("path")
-    parser.add_argument("capacity", type=int)
-    parser.add_argument("--algo", choices=sorted(ALGOS), default="dp")
-    parser.add_argument("--format", choices=sorted(FORMATS), default="text")
-    parser.add_argument("--sort", choices=sorted(SORTS), default="none")
-    parser.add_argument("--quiet", action="store_true")
-    parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("path", help="items file, or - to read standard input")
+    parser.add_argument("capacity", type=int, help="size of the bag")
+    parser.add_argument("--algo", choices=sorted(ALGOS), default="dp", help="solver to use")
+    parser.add_argument("--format", choices=sorted(FORMATS), default="text", help="output format")
+    parser.add_argument("--sort", choices=sorted(SORTS), default="none", help="order of chosen items")
+    parser.add_argument("--quiet", action="store_true", help="print only the total value")
+    parser.add_argument("--verbose", action="store_true", help="print the running time")
     return parser
 
 
